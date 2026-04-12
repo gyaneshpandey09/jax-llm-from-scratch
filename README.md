@@ -39,19 +39,6 @@ Perfect for anyone who wants to understand how modern LLMs work under the hood u
 
 ---
 
-## Repository Structure
-
-```bash
-├── 01_Building_the_LLM_Architecture.ipynb     # Model definition & architecture
-├── 02_Data_Loading_with_Grain.ipynb           # Data pipeline with Grain
-├── 03_Training_the_Model.ipynb                # Full training loop
-├── 04_Loading_and_Running_a_Pre-trained_LLM.ipynb  # Inference & generation
-├── create_small_dataset.py                    # Utility to create smaller datasets
-├── helper.py                                  # All helper functions & MiniGPT class
-└── README.md
-
----
-
 ## How to Run
 Prerequisites
 
@@ -68,6 +55,27 @@ Install dependencies:
 Bash pip install -U jax[cuda12_pip] flax optax tiktoken grain
 (Use jax without cuda on Mac)
 
-Download the dataset (or use create_small_dataset.py for a smaller version):Bashwget https://huggingface.co/datasets/roneneldan/TinyStories/resolve/main/TinyStories-train.txt
+Download the dataset (or use create_small_dataset.py for a smaller version):Bashwget 
+
+Open the notebooks in order:
+01_Building_the_LLM_Architecture.ipynb
+02_Data_Loading_with_Grain.ipynb
+03_Training_the_Model.ipynb
+04_Loading_and_Running_a_Pre-trained_LLM.ipynb
+
+---
+
+## Repository Structure
+
+```bash
+├── 01_Building_the_LLM_Architecture.ipynb     # Model definition & architecture
+├── 02_Data_Loading_with_Grain.ipynb           # Data pipeline with Grain
+├── 03_Training_the_Model.ipynb                # Full training loop
+├── 04_Loading_and_Running_a_Pre-trained_LLM.ipynb  # Inference & generation
+├── create_small_dataset.py                    # Utility to create smaller datasets
+├── helper.py                                  # All helper functions & MiniGPT class
+└── README.md
+
+https://huggingface.co/datasets/roneneldan/TinyStories/resolve/main/TinyStories-train.txt
 
 Open the notebooks in Jupyter Lab / VS Code and run them in order (01 → 04).
