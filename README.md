@@ -50,6 +50,8 @@ Perfect for anyone who wants to understand how modern LLMs work under the hood u
 ├── helper.py                                  # All helper functions & MiniGPT class
 └── README.md
 
+---
+
 ## How to Run
 Prerequisites
 
