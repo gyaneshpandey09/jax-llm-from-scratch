@@ -49,3 +49,23 @@ Perfect for anyone who wants to understand how modern LLMs work under the hood u
 ├── create_small_dataset.py                    # Utility to create smaller datasets
 ├── helper.py                                  # All helper functions & MiniGPT class
 └── README.md
+
+## How to Run
+Prerequisites
+
+Python 3.11+
+A GPU is highly recommended (A100 / RTX 4090 / M-series with Metal)
+
+## Setup
+
+Clone the repository:
+Bash git clone https://github.com/yourusername/your-repo-name.git
+cd your-repo-name
+
+Install dependencies:
+Bash pip install -U jax[cuda12_pip] flax optax tiktoken grain
+(Use jax without cuda on Mac)
+
+Download the dataset (or use create_small_dataset.py for a smaller version):Bashwget https://huggingface.co/datasets/roneneldan/TinyStories/resolve/main/TinyStories-train.txt
+
+Open the notebooks in Jupyter Lab / VS Code and run them in order (01 → 04).
