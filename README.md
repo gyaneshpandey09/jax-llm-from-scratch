@@ -48,8 +48,9 @@ A GPU is highly recommended (A100 / RTX 4090 / M-series with Metal)
 ## Setup
 
 Clone the repository:
-Bash git clone https://github.com/yourusername/your-repo-name.git
-cd your-repo-name
+Bash git clone https://github.com/gyaneshpandey09/jax-llm-from-scratch.git
+
+cd jax-llm-from-scratch
 
 Install dependencies:
 Bash pip install -U jax[cuda12_pip] flax optax tiktoken grain
