@@ -55,13 +55,17 @@ Install dependencies:
 Bash pip install -U jax[cuda12_pip] flax optax tiktoken grain
 (Use jax without cuda on Mac)
 
-Download the dataset (or use create_small_dataset.py for a smaller version):Bashwget 
+Download the dataset (or use create_small_dataset.py for a smaller version):
+Bash wget https://huggingface.co/datasets/roneneldan/TinyStories/resolve/main/TinyStories-train.txt
+
+Open the notebooks in Jupyter Lab / VS Code and run them in order (01 → 04).
+ 
 
 Open the notebooks in order:
-01_Building_the_LLM_Architecture.ipynb
-02_Data_Loading_with_Grain.ipynb
-03_Training_the_Model.ipynb
-04_Loading_and_Running_a_Pre-trained_LLM.ipynb
+1. 01_Building_the_LLM_Architecture.ipynb
+2. 02_Data_Loading_with_Grain.ipynb
+3. 03_Training_the_Model.ipynb
+4. 04_Loading_and_Running_a_Pre-trained_LLM.ipynb
 
 ---
 
@@ -76,6 +80,3 @@ Open the notebooks in order:
 ├── helper.py                                  # All helper functions & MiniGPT class
 └── README.md
 
-https://huggingface.co/datasets/roneneldan/TinyStories/resolve/main/TinyStories-train.txt
-
-Open the notebooks in Jupyter Lab / VS Code and run them in order (01 → 04).
