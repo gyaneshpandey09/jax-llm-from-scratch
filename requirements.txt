@@ -1,0 +1,10 @@
+jax
+flax
+optax
+grain
+orbax-checkpoint
+tiktoken
+numpy
+matplotlib
+gradio
+jupyterlab

@@ -1,5 +1,4 @@
-import os
-os.environ["JAX_PLATFORM_NAME"] = "cpu"   # This is the key line
+"""Make TinyStories-10percent.txt (the first 10% of stories) from TinyStories-train.txt."""
 
 from pathlib import Path
 
