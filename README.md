@@ -6,6 +6,21 @@ The project goes through the whole process: defining the architecture, building 
 
 ---
 
+## Results
+
+Trained for 20,000 steps (about 82M tokens) on 10% of TinyStories, on a Mac CPU. A model that guesses at random scores about 10.8. This one gets the validation loss down to about 1.75.
+
+<img src="results/loss_curve.png" width="640" alt="Training and validation loss falling from about 7 to below 2 over 20,000 steps">
+
+A story the trained model wrote (the prompt is in bold):
+
+> **Once upon a time, there was a little girl named** Lily. She loved to play with her dolls and teddy bears. One day, Lily's mommy told her to put the teddy bear on the floor. Lily didn't want to put it on, but her mommy said it was okay.
+> Lily went to her room and sat on the couch. She closed her eyes and said, "I'm sorry, mommy. I didn't mean to make a mess." Her mommy came into the room and saw the teddy bear. She said, "It's okay, Lily. I can fix it."
+
+The grammar, dialogue and story shape are good for a 22M-parameter model. The logic sometimes wanders, which is typical at this size. More samples are in [`results/samples.md`](results/samples.md).
+
+---
+
 ## What's inside
 
 | File | What it does |
@@ -64,6 +79,21 @@ python train.py --data TinyStories-10percent.txt --steps 20000
 Results go to `results/`: the model checkpoint, `loss_curve.png`, `loss_log.csv`, `samples.md` (stories written by the model) and `run_info.md` (model size, speed, final loss). Open notebook 04 to play with the trained model.
 
 JAX runs on CPU by default here, because its Apple Metal backend is still experimental. To use a GPU, run `export JAX_PLATFORMS=gpu` first.
+
+---
+
+## Acknowledgements and what this repo adds
+
+This project started from DeepLearning.AI's short course **[Build and Train an LLM with JAX](https://www.deeplearning.ai/short-courses/build-and-train-an-llm-with-jax/)**, built with Google and taught by Chris Achard. The course introduces the MiniGPT model, Grain data loading, the Flax NNX training loop and Orbax checkpoints. Credit for that foundation goes to the course and its authors.
+
+Beyond the course material, this repo adds:
+
+- **A standalone training script (`train.py`)**: one command for a long run on a laptop, with a held-out validation set, progress and time-remaining reports, regular checkpoints, and safe stopping with Ctrl+C
+- **Packed training data**: stories are joined into one token stream and cut into fixed-length chunks, so no compute is spent on padding
+- **More stable training**: gradient clipping and an AdamW + warmup/cosine learning-rate schedule tuned for this run
+- **Faster, safer text generation**: a fixed-size window that's compiled once, never goes past the 128-token context, and stops at the end of a story
+- **Automatic reporting**: every run writes a loss curve, sample stories and a summary table (model size, data size, speed, final loss)
+- **A full 20,000-step training run**, with the results shown above
 
 ---
 
