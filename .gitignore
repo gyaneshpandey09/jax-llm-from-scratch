@@ -1,0 +1,13 @@
+# Data (download separately, see README)
+TinyStories*.txt
+*_tokens.npy
+
+# Training outputs and checkpoints
+results/checkpoint/
+*.orbax/
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.DS_Store
